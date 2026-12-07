@@ -52,7 +52,7 @@
       },
       "steps": [
         {"uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1", "with": {"persist-credentials": false}},
-        {"uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1", "with": {"node-version": "22.16.0"}},
+        {"uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce", "with": {"node-version": "22.16.0"}},
         {"name": "Restore Rust cache", "if": "runner.environment == 'github-hosted'", "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9", "with": {"path": "~/.cargo/registry/index\n~/.cargo/registry/cache\n~/.cargo/git/db\ntarget", "key": "rust-rust-lint-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}", "restore-keys": "${{ github.event_name == 'pull_request' && format('rust-rust-lint-{0}-', runner.os) || '' }}"}},
         {"name": "Restore locked tools", "run": "rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy\nif ($LASTEXITCODE) { throw 'Rust restore failed.' }\nnpm.cmd ci --prefix app/ui --no-audit --no-fund\nif ($LASTEXITCODE) { throw 'UI restore failed.' }\ncargo fetch --locked\nif ($LASTEXITCODE) { throw 'Cargo restore failed.' }"},
         {"name": "Rust lint", "run": "cargo fmt --all -- --check\nif ($LASTEXITCODE) { throw 'fmt failed.' }\ncargo clippy --offline --locked --workspace --all-targets -- -D warnings\nif ($LASTEXITCODE) { throw 'clippy failed.' }"},
@@ -75,7 +75,7 @@
       },
       "steps": [
         {"uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1", "with": {"persist-credentials": false}},
-        {"uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1", "with": {"node-version": "22.16.0"}},
+        {"uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce", "with": {"node-version": "22.16.0"}},
         {"name": "Restore Rust cache", "if": "runner.environment == 'github-hosted'", "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9", "with": {"path": "~/.cargo/registry/index\n~/.cargo/registry/cache\n~/.cargo/git/db\ntarget", "key": "rust-rust-test-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}", "restore-keys": "${{ github.event_name == 'pull_request' && format('rust-rust-test-{0}-', runner.os) || '' }}"}},
         {"name": "Restore locked tools", "run": "rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy\nif ($LASTEXITCODE) { throw 'Rust restore failed.' }\nnpm.cmd ci --prefix app/ui --no-audit --no-fund\nif ($LASTEXITCODE) { throw 'UI restore failed.' }\ncargo fetch --locked\nif ($LASTEXITCODE) { throw 'Cargo restore failed.' }"},
         {"name": "Install cargo-nextest", "run": "$ProgressPreference = 'SilentlyContinue'\n$zip = Join-Path $env:RUNNER_TEMP 'cargo-nextest-0.9.149.zip'\nInvoke-WebRequest -Uri 'https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.149/cargo-nextest-0.9.149-x86_64-pc-windows-msvc.zip' -OutFile $zip\n$hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash\nif ($hash -ne 'bf904b85c7c5c2a29c340053a8d9d8e8027ff0d55a2bf7cef7d23032f8166438') { throw \"cargo-nextest checksum mismatch: $hash\" }\n$bin = Join-Path ($env:CARGO_HOME ?? (Join-Path $HOME '.cargo')) 'bin'\nExpand-Archive -LiteralPath $zip -DestinationPath $bin -Force\ncargo nextest --version\nif ($LASTEXITCODE) { throw 'cargo-nextest install failed.' }"},
@@ -126,7 +126,7 @@
       },
       "steps": [
         {"uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1", "with": {"persist-credentials": false}},
-        {"uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1", "with": {"node-version": "22.16.0"}},
+        {"uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce", "with": {"node-version": "22.16.0"}},
         {"name": "Restore Rust cache", "if": "runner.environment == 'github-hosted'", "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9", "with": {"path": "~/.cargo/registry/index\n~/.cargo/registry/cache\n~/.cargo/git/db\ntarget", "key": "rust-ui-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}", "restore-keys": "${{ github.event_name == 'pull_request' && format('rust-ui-{0}-', runner.os) || '' }}"}},
         {"name": "Restore locked tools", "run": "rustup toolchain install 1.99.0 --profile minimal\nif ($LASTEXITCODE) { throw 'Rust restore failed.' }\nnpm.cmd ci --prefix app/ui --no-audit --no-fund\nif ($LASTEXITCODE) { throw 'UI restore failed.' }\ncargo fetch --locked\nif ($LASTEXITCODE) { throw 'Cargo restore failed.' }"},
         {"name": "UI", "run": "foreach ($s in @('check', 'check:tests', 'test', 'build')) { npm.cmd --prefix app/ui run $s; if ($LASTEXITCODE) { throw 'UI check failed.' } }\nnpm.cmd --prefix app/ui run test:ui -- tests/home-v2/smoke-replay.test.ts\nif ($LASTEXITCODE) { throw 'UI smoke replay failed.' }"},
@@ -153,7 +153,7 @@
       },
       "steps": [
         {"uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1", "with": {"persist-credentials": false}},
-        {"uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1", "with": {"node-version": "22.16.0"}},
+        {"uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce", "with": {"node-version": "22.16.0"}},
         {"name": "Restore locked tools", "run": "npm.cmd ci --prefix app/ui --no-audit --no-fund\nif ($LASTEXITCODE) { throw 'UI restore failed.' }"},
         {"name": "UI tests", "env": {"UI_SHARD": "${{ matrix.shard }}"}, "run": "npm.cmd --prefix app/ui run test:ui -- --shard=\"$env:UI_SHARD/2\" --exclude tests/home-v2/smoke-replay.test.ts\nif ($LASTEXITCODE) { throw 'UI tests failed.' }"}
       ],
@@ -171,7 +171,7 @@
       },
       "steps": [
         {"uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1", "with": {"persist-credentials": false}},
-        {"uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1", "with": {"node-version": "22.16.0"}},
+        {"uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce", "with": {"node-version": "22.16.0"}},
         {"name": "Restore locked tools", "run": "rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy\nif ($LASTEXITCODE) { throw 'Rust restore failed.' }\nnpm.cmd ci --prefix app/ui --no-audit --no-fund\nif ($LASTEXITCODE) { throw 'UI restore failed.' }\ncargo fetch --locked\nif ($LASTEXITCODE) { throw 'Cargo restore failed.' }"},
         {"name": "Offline memory tooling", "run": "pwsh -NoProfile -File tests/performance/memory-tooling.test.ps1\nif ($LASTEXITCODE) { throw 'Memory tooling test failed.' }\npwsh -NoProfile -File tests/performance/p4-memory-profile.test.ps1\nif ($LASTEXITCODE) { throw 'P4 memory profile test failed.' }"},
         {"name": "Packaging and collectors", "run": "foreach ($f in Get-ChildItem tests/packaging -Filter *.test.ps1 -File) { powershell -NoProfile -ExecutionPolicy Bypass -File $f.FullName; if ($LASTEXITCODE) { throw 'Packaging check failed.' } }\npowershell -NoProfile -ExecutionPolicy Bypass -File scripts/Measure-MaxedMemory.ps1 -SelfTest\nif ($LASTEXITCODE) { throw 'Memory collector self-test failed.' }\npowershell -NoProfile -ExecutionPolicy Bypass -File tests/performance/home-scenarios.ps1 -SelfTest\nif ($LASTEXITCODE) { throw 'Scenario collector self-test failed.' }"}
